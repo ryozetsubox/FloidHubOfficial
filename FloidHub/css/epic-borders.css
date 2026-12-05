@@ -1,0 +1,124 @@
+/* All details share the avatar's dimensions and leave the portrait visible. */
+.epic-details {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.epic-details > span { position: absolute; display: block; }
+
+.epic-glacial-shatter {
+  --epic-glow: #69caffbe;
+  --epic-aura: conic-gradient(#c9f9ff, #74deff, transparent, #99a2ff, #fff, #55a5ed, transparent, #c9f9ff);
+  --epic-duration: 8s;
+}
+.epic-glacial-shatter::after {
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 60%, #000 65%);
+  mask-image: radial-gradient(circle closest-side, transparent 60%, #000 65%);
+  box-shadow: inset 0 0 0 2px #c8f8ffb5, inset 0 0 8px #459af5;
+}
+.epic-glacial-shatter .epic-details > span {
+  width: 18%;
+  height: 23%;
+  left: var(--x);
+  top: var(--y);
+  background: linear-gradient(125deg, #fff 4%, #b2f0ff 32%, #4086d7 49%, #b6dbff 51%, #4778dc 76%, #bed1ff);
+  clip-path: polygon(52% 0, 100% 40%, 66% 100%, 0 66%, 15% 22%);
+  opacity: .83;
+  transform: rotate(var(--tilt));
+  animation: frost-shard 2.8s ease-in-out var(--delay) infinite alternate;
+}
+.epic-glacial-shatter .epic-details > :nth-child(1) { --x: 69%; --y: -9%; --tilt: 15deg; --dx: 20%; --dy: -30%; --delay: -.4s; }
+.epic-glacial-shatter .epic-details > :nth-child(2) { --x: -8%; --y: 22%; --tilt: -37deg; --dx: -28%; --dy: -16%; --delay: -1.5s; }
+.epic-glacial-shatter .epic-details > :nth-child(3) { --x: 79%; --y: 74%; --tilt: 51deg; --dx: 21%; --dy: 30%; --delay: -2.6s; }
+.epic-glacial-shatter .epic-details > :nth-child(4) { --x: 14%; --y: 82%; --tilt: 76deg; --dx: -24%; --dy: 25%; --delay: -1s; }
+@keyframes frost-shard {
+  to { transform: translate(var(--dx), var(--dy)) rotate(calc(var(--tilt) + 32deg)) scale(.76); opacity: .45; }
+}
+
+.epic-blood-ravens {
+  --epic-glow: #9c173cba;
+  --epic-aura: conic-gradient(#1a0a15, #c9234a 14%, #430d21 38%, transparent 48%, #190612 56%, #e52f5c 77%, #280719 88%, #1a0a15);
+  --epic-duration: 6s;
+}
+.epic-blood-ravens .epic-details {
+  inset: -9%;
+  animation: epic-orbit 6s steps(180, end) infinite;
+}
+.epic-blood-ravens .epic-details > span {
+  inset: 0;
+  transform: rotate(var(--angle, 0deg));
+}
+.epic-blood-ravens .epic-details > :nth-child(2) { --angle: 125deg; --flap-delay: -.2s; }
+.epic-blood-ravens .epic-details > :nth-child(3) { --angle: 242deg; --flap-delay: -.4s; }
+.epic-blood-ravens .epic-details i {
+  position: absolute;
+  width: 24%;
+  height: 15%;
+  left: 38%;
+  top: -2%;
+  display: block;
+  background: linear-gradient(165deg, #8c1839, #150711 46%, #090711 79%, #f65479);
+  clip-path: polygon(0 2%, 21% 13%, 38% 39%, 49% 39%, 58% 24%, 69% 28%, 78% 40%, 69% 43%, 73% 54%, 100% 14%, 91% 51%, 79% 70%, 65% 74%, 56% 96%, 33% 88%, 42% 67%, 22% 56%, 9% 26%);
+  animation: raven-flap .6s steps(18, end) var(--flap-delay, 0s) infinite;
+}
+@keyframes raven-flap {
+  0%, 100% { transform: scaleY(1) rotate(-10deg); }
+  50% { transform: scaleY(.38) rotate(12deg); }
+}
+
+.epic-prismatic-weave {
+  --epic-glow: #da56ff9e;
+  --epic-aura: conic-gradient(#ff68cc, #bd75ff, #53e2ff, #72ffaf, #ffed63, #ff8960, #ff68cc);
+}
+.epic-prismatic-weave .epic-details > span {
+  inset: 7% -10%;
+  border-radius: 50%;
+  background: conic-gradient(#ff59c0, #ffcf69, #8ef676, #57f1ff, #647dff, #ee75ff, #ff59c0);
+  -webkit-mask-image: radial-gradient(ellipse closest-side, transparent 89%, #000 92%, #000 97%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, transparent 89%, #000 92%, #000 97%, transparent 100%);
+  transform: rotate(var(--ribbon-angle));
+  animation: prism-thread var(--ribbon-speed) linear infinite;
+}
+.epic-prismatic-weave .epic-details > :first-child { --ribbon-angle: -32deg; --ribbon-speed: 4.8s; }
+.epic-prismatic-weave .epic-details > :last-child {
+  --ribbon-angle: 43deg; --ribbon-speed: 6.2s; animation-direction: reverse; opacity: .76;
+}
+@keyframes prism-thread { to { transform: rotate(calc(var(--ribbon-angle) + 1turn)); } }
+
+.epic-azure-thunderstar {
+  --epic-glow: #41caffbb;
+  --epic-aura: conic-gradient(#bdf9ff, #35d9ff 13%, transparent 22%, #1d63eb 43%, #b9f6ff 57%, transparent 72%, #44b8ff 88%, #bdf9ff);
+  --epic-duration: 7s;
+}
+.epic-azure-thunderstar .epic-details > span {
+  width: 18%;
+  height: 28%;
+  left: var(--x);
+  top: var(--y);
+  background: linear-gradient(135deg, #28a7ff, #c4fcff 49%, #5beaff 68%, #247cef);
+  clip-path: polygon(73% 0, 20% 51%, 53% 52%, 23% 100%, 100% 37%, 63% 39%);
+  transform: rotate(var(--tilt, 0deg));
+  opacity: .75;
+  animation: azure-spark 3.6s ease var(--delay, 0s) infinite;
+}
+.epic-azure-thunderstar .epic-details > :nth-child(1) { --x: 76%; --y: -8%; --tilt: 16deg; }
+.epic-azure-thunderstar .epic-details > :nth-child(2) { --x: -9%; --y: 22%; --tilt: -44deg; --delay: -1.2s; }
+.epic-azure-thunderstar .epic-details > :nth-child(3) { --x: 60%; --y: 81%; --tilt: 110deg; --delay: -2.4s; }
+.epic-azure-thunderstar .epic-details > :nth-child(n+4) {
+  width: 16%;
+  height: 16%;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  animation-duration: 4.4s;
+}
+.epic-azure-thunderstar .epic-details > :nth-child(4) { --x: -1%; --y: 68%; --delay: -.6s; }
+.epic-azure-thunderstar .epic-details > :nth-child(5) { --x: 88%; --y: 44%; --delay: -2.1s; }
+@keyframes azure-spark {
+  0%, 100% { transform: rotate(var(--tilt, 0deg)) scale(.5); opacity: .22; }
+  17% { transform: rotate(var(--tilt, 0deg)) scale(1); opacity: 1; }
+  45% { transform: rotate(var(--tilt, 0deg)) scale(.7); opacity: .38; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epic-details, .epic-details > span, .epic-details i { animation: none !important; }
+}

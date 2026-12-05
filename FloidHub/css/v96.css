@@ -1,0 +1,48 @@
+:root[data-theme="light"] :is(.glass-sheet,.post-dropdown,.profile-card-dialog,.social-dialog) {
+  background:var(--bg-elevated);color:var(--text-primary);border-color:var(--border-subtle);
+}
+:root[data-theme="light"] :is(.post-dropdown button,.close-modal-btn,.notif-card,.settings-scroll-area,.notif-scroll-area, .chat-room-header) {
+  color:var(--text-primary);
+}
+:root[data-theme="light"] :is(.notif-card,.close-modal-btn,.chat-room-header) {
+  background:#fbf4e7;border-color:#e4d4b9;
+}
+:root[data-theme="light"] .notif-card.unread {background:#fff0d8;border-color:#dec18c;}
+:root[data-theme="light"] :is(.post-dropdown .danger,.btn-danger-outline){color:#9c2944}
+:root[data-theme="light"] :is(.notif-card .link-btn,.settings-scroll-area .link-btn,#btnMarkAllNotifRead){color:#754510;font-weight:800}
+:root[data-theme="light"] .settings-scroll-area :is(h3,h4,label,p){color:var(--text-primary)}
+:root[data-theme="light"] .settings-scroll-area .btn-primary-gradient{color:#291b0e;background:#efd2a1;font-weight:800}
+:root[data-theme="light"] :is(.room-open #chatRoomPane,.chat-input-bar){background:#fffdf9;color:#2b2017}
+.post-actions-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.post-actions-bar .post-action-btn{min-width:0;justify-content:center;font-size:clamp(.68rem,3vw,.84rem);white-space:normal}
+.post-actions-bar .repost-action{font-weight:800}
+#profileCard{perspective:none;will-change:transform;backface-visibility:hidden;transition:transform 100ms linear}
+#profileCard canvas{backface-visibility:hidden;transform:translateZ(0)}
+#profileCard.member-foil::after{transition:background-position 100ms linear}
+#reelsList{scroll-snap-type:y mandatory;scrollbar-width:none;padding:0;}
+#reelsList::-webkit-scrollbar{display:none}
+.reel-slide{min-height:100%;scroll-snap-stop:always;scroll-snap-align:start;display:flex;align-items:center;padding:8px 8px 15px;}
+.reel-slide .post-card{width:100%;margin:0}
+.reel-slide .post-video{height:min(61dvh,680px);object-fit:contain}
+
+.plus-logo.icon-action-btn{font-size:.93rem;font-weight:950;color:#422a09;background:linear-gradient(130deg,#ffedc8,#d4a766);overflow:visible;border:1px solid #a47745}
+#plusCount{position:absolute;right:-5px;top:-5px;min-width:15px;padding:1px 3px;border-radius:9px;color:#fff;background:#80511c;font-size:.58rem}
+.plus-dialog{position:fixed;inset:0;width:min(650px,100vw);max-width:none;height:100dvh;max-height:none;margin:auto;padding:0;border:1px solid var(--border-subtle);background:var(--bg-base);color:var(--text-primary);border-radius:0;overflow:hidden}
+.plus-dialog[open]{display:flex;flex-direction:column}
+.plus-dialog::backdrop{background:#100b15b8}
+.plus-content{flex:1;min-height:0;overflow:auto;padding:14px;font-weight:650}
+.qris-image{display:block;max-height:280px;width:auto;max-width:100%;margin:0 auto 12px;border-radius:6px;background:white}
+.plus-order-row{padding:10px 0;border-top:1px solid var(--border-subtle);display:grid;gap:5px}
+.pet-habitat{display:grid;place-items:center;min-height:180px;background:radial-gradient(ellipse at 45% 66%,#dab189,#6e5781 42%,#29233b);border-radius:15px;margin:7px 0 12px}
+.pet-habitat canvas,.pet-options canvas{image-rendering:pixelated;width:96px;height:96px}
+.pet-options{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.pet-options button{display:grid;justify-items:center;gap:4px;min-width:0}
+.pet-options canvas{width:min(44px,14vw);height:min(44px,14vw)}
+#petAccessory{margin:9px}
+
+.chat-bubble .dm-photo{width:min(54vw,260px);height:auto;max-height:270px;object-fit:contain}
+:root[data-theme="light"] :is(#shopModal,#questModal,#shopModal .shop-sheet,#questModal .shop-sheet){background:#fffdf9;color:#312310;--shop-ink:#312310;--shop-muted:#654e35;--shop-line:#e2cfac}
+:root[data-theme="light"] :is(.shop-section,.quest-card,.quest-entry,.shop-header,.shop-balance){background:#fff7e8;color:#3c2816;border-color:#e2cfac}
+:root[data-theme="light"] :is(.quest-entry small,.quest-card p,.quest-reset,.shop-status){color:#644724}
+
+.pet-options{display:grid;gap:8px}

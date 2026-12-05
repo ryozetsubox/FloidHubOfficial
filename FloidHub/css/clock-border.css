@@ -1,0 +1,99 @@
+.avatar-circle.avatar-clock {
+  border: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  outline: none;
+  box-shadow: 0 0 0 1px #a2abff, 0 0 8px 3px #363cfc97, 0 0 15px 4px #2014af74;
+}
+.avatar-clock img { border-radius: inherit; }
+.avatar-circle.avatar-clock::after {
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(circle, transparent 43%, #080914b3 55%, transparent 61%, #070c3a8c 73%, transparent 78%),
+    linear-gradient(125deg, #17149e59, #a194ff2e 46%, #0e155fab 88%),
+    var(--frame-art) var(--frame-position) / cover no-repeat #282b9e;
+  box-shadow: inset 0 0 0 1px #b7c3ff, inset 0 0 0 3px #080e42, inset 0 0 0 4px #8a8cf9ad;
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 61%, #000 66%);
+  mask-image: radial-gradient(circle closest-side, transparent 61%, #000 66%);
+}
+.avatar-clock::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(#8c93ff 0deg 1.8deg, #1c1a87 2deg 5.7deg, #4c49bd 5.9deg 6deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 87%, #000 90%, #000 96%, transparent);
+  mask-image: radial-gradient(circle closest-side, transparent 87%, #000 90%, #000 96%, transparent);
+}
+.clock-dial {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.clock-dial b {
+  position: absolute;
+  left: var(--dial-x);
+  top: var(--dial-y);
+  transform: translate(-50%, -50%);
+  color: #e0e4ff;
+  font: bold 7.3cqw/1 Georgia,serif;
+  text-shadow: 0 0 2px #0a0a35, 0 1px 1px #05051d;
+}
+.clock-hand {
+  position: absolute;
+  left: 44%;
+  top: 7%;
+  width: 12%;
+  height: 48%;
+  transform-origin: 50% 89.583%;
+  background: linear-gradient(90deg,#16173e,#b4bfff 52%,#4644b9);
+  clip-path: polygon(50% 0, 96% 31%, 70% 26%, 61% 74%, 90% 88%, 50% 100%, 10% 88%, 39% 74%, 30% 26%, 4% 31%);
+}
+.second-hand { animation: chrono-turn 1s linear infinite; }
+.minute-hand {
+  top: 18%;
+  height: 37%;
+  transform-origin: 50% 86.486%;
+  transform: rotate(128deg);
+  animation: chrono-minute 60s linear infinite;
+  background: linear-gradient(90deg,#19174e,#9e92ff 53%,#393585);
+}
+.clock-pin {
+  position: absolute;
+  inset: 46%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 39% 37%,#e8edff,#7677e0 50%,#28245b);
+  box-shadow: 0 0 0 1px #151642;
+}
+@keyframes chrono-turn { to { transform: rotate(1turn); } }
+@keyframes chrono-minute { to { transform: rotate(488deg); } }
+
+.avatar-circle.avatar-ornament { overflow: visible; }
+.avatar-ornament img { border-radius: inherit; }
+.avatar-circle.avatar-ornament::after {
+  inset: -3%;
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent var(--ornament-hole, 59%), #000 calc(var(--ornament-hole, 59%) + 4%), #000 96%, transparent);
+  mask-image: radial-gradient(circle closest-side, transparent var(--ornament-hole, 59%), #000 calc(var(--ornament-hole, 59%) + 4%), #000 96%, transparent);
+  box-shadow: none;
+}
+.ornament-argent { --ornament-hole: 67%; }
+.ornament-koi { --ornament-hole: 61%; }
+.ornament-kitsune { --ornament-hole: 52%; }
+.ornament-garnet { --ornament-hole: 53%; }
+.ornament-crimson { --ornament-hole: 56%; }
+.ornament-argent::after, .ornament-koi::after, .ornament-kitsune::after {
+  background-color: transparent;
+  mix-blend-mode: screen;
+}
+.equipment-detail-preview .avatar-clock { width: 68px; height: 68px; }
+.shop-pity progress { width: 100%; height: 7px; accent-color: #bd9bff; }
+.shop-pity label, #pityCount, .prize-guaranteed { color: #e8d1ff; font-size: .76rem; font-weight: 700; }
+.shop-prize .prize-guaranteed { font-size: .56rem; }
+@media (prefers-reduced-motion: reduce) {
+  .clock-hand { animation: none; }
+}

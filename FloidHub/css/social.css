@@ -1,0 +1,37 @@
+.social-launch { margin: 4px 0 10px; }
+.social-title, .wave-user, .plane-actions { display: flex; align-items: center; gap: 8px; }
+.social-title, .wave-user { justify-content: space-between; }
+.social-title h3 { font-size: 1rem; }
+.social-panel, .landed-plane {
+  border: 1px solid var(--border-subtle, #303746);
+  border-radius: 14px;
+  padding: 12px;
+  margin-block: 10px;
+  background: var(--bg-card, #151925);
+}
+#waveList { max-height: 240px; overflow: auto; }
+.wave-user { padding-block: 7px; }
+.wave-profile { display: flex; min-width: 0; gap: 8px; align-items: center; text-align: left; overflow-wrap: anywhere; }
+.wave-user > .btn-secondary-sm { flex-shrink: 0; }
+.social-muted, .landed-plane small { color: var(--text-secondary); font-size: .82rem; }
+.social-context { color: #77dafa; font-size: .74rem; }
+.social-notif { padding: 0 0 10px; }
+#footprintNotice { padding-top: 8px; font-size: .85rem; overflow-wrap: anywhere; }
+#socialPrefs { display: grid; gap: 10px; min-width: 0; }
+#socialPrefs input { accent-color: #52bdf2; }
+#socialPrefs .btn-secondary-sm { justify-self: start; }
+.social-dialog {
+  margin: auto; width: min(92vw, 520px); max-height: 85dvh; overflow: auto;
+  padding: 18px; border-radius: 18px; border: 1px solid #50432e;
+  background: #111520; color: #f7f1e5;
+}
+.social-dialog::backdrop { background: #03050bd1; }
+#planeForm { display: grid; gap: 9px; margin-top: 14px; }
+#planeBody {
+  resize: vertical; width: 100%; min-width: 0; border: 1px solid #52515c;
+  border-radius: 10px; padding: 9px; background: #0b0e16; color: inherit;
+}
+#planeForm button { justify-self: end; }
+#planeStatus { color: #f1c68c; margin: 9px 0; }
+.landed-plane p { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: 8px; }
+.plane-actions { flex-wrap: wrap; }

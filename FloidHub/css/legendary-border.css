@@ -1,0 +1,101 @@
+/* A violet nebula, a gold double rim and diagonal meteor trails sit outside the portrait. */
+.avatar-circle.avatar-legendary {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  outline: none;
+  border: 0;
+  box-shadow: 0 0 0 1px #ffe9ae, 0 0 7px 3px #9d60ffc2, 0 0 13px 4px #5833b58a;
+}
+.avatar-legendary img { border-radius: inherit; }
+.avatar-legendary::before, .avatar-legendary::after, .legendary-orbit, .legendary-sky {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.avatar-legendary::before, .avatar-legendary::after { content: ""; }
+.avatar-legendary::before {
+  inset: -9%;
+  background: conic-gradient(#2c1b64, #a969f7, #fff1b9, #903cd3, #281269, #949aff, #eed4ff, #5331ab, #2c1b64);
+  box-shadow: 0 0 0 1px #edbdffb0 inset;
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 65%, #000 69%, #000 89%, transparent);
+  mask-image: radial-gradient(circle closest-side, transparent 65%, #000 69%, #000 89%, transparent);
+  animation: epic-orbit 12s steps(360, end) infinite;
+}
+.avatar-legendary::after {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 27% 16%, #fff2c5, #ca8dff 19%, transparent 43%),
+    radial-gradient(ellipse at 79% 80%, #fdbbf4, #514cde 24%, transparent 61%),
+    conic-gradient(#1d185f, #653fc5, #392874, #bd69e6, #1d185f);
+  box-shadow: inset 0 0 0 1px #fff0c5, inset 0 0 0 3px #7444b3c9;
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 58%, #000 64%);
+  mask-image: radial-gradient(circle closest-side, transparent 58%, #000 64%);
+}
+.legendary-sky { inset: -9%; z-index: 2; }
+.legendary-orbit {
+  inset: 4% -4%;
+  border: 1px solid #ffedac;
+  transform: rotate(-34deg);
+  opacity: .74;
+  box-shadow: 0 0 4px #ffaf6890;
+}
+.legendary-meteor {
+  display: block;
+  position: absolute;
+  left: var(--meteor-x);
+  top: var(--meteor-y);
+  width: var(--meteor-length, 34%);
+  height: 5%;
+  min-height: 2px;
+  border-radius: 90% 45% 45% 90%;
+  background: linear-gradient(90deg, transparent, #b674ef70 35%, #ffb785 76%, #fffceb 94%);
+  filter: drop-shadow(0 0 1px #e9a0ff);
+  transform: rotate(55deg);
+  opacity: .84;
+  animation: legendary-fall 3s steps(90, end) var(--meteor-delay) infinite,
+    legendary-tail 3s linear var(--meteor-delay) infinite;
+}
+.legendary-meteor:nth-of-type(1) { --meteor-x: 61%; --meteor-y: -7%; --meteor-delay: -.16s; --meteor-length: 38%; }
+.legendary-meteor:nth-of-type(2) { --meteor-x: -10%; --meteor-y: 30%; --meteor-delay: -.55s; }
+.legendary-meteor:nth-of-type(3) { --meteor-x: 76%; --meteor-y: 45%; --meteor-delay: -1.11s; }
+.legendary-meteor:nth-of-type(4) { --meteor-x: 0%; --meteor-y: 67%; --meteor-delay: -1.55s; --meteor-length: 27%; }
+.legendary-meteor:nth-of-type(5) { --meteor-x: 57%; --meteor-y: 82%; --meteor-delay: -2.13s; --meteor-length: 30%; }
+@keyframes legendary-fall {
+  from { transform: translate(-24%, -270%) rotate(55deg) scaleX(.55); }
+  to { transform: translate(60%, 710%) rotate(55deg) scaleX(1.08); }
+}
+@keyframes legendary-tail {
+  0%, 52%, 100% { opacity: 0; }
+  14% { opacity: .98; }
+  37% { opacity: .78; }
+}
+.legendary-tier { color: #ffe3a3; font-size: 11px; font-weight: 900; letter-spacing: .08em; }
+.legendary-celebration, .shop-prize.legendary-prize {
+  border-color: #ffe5a2;
+  background: radial-gradient(ellipse at top, #674189, #2b1e4a 60%, #181126);
+}
+.legendary-celebration h4 { color: #ffebc3; }
+.legendary-celebration .celebration-rings {
+  border-color: #fff1ad;
+  box-shadow: 0 0 0 14px #ad78ee8f, 0 0 0 33px #e5b47554, 0 0 52px #c696ff;
+}
+.shop-results.reveal .shop-prize.legendary-prize { animation-duration: .85s; }
+
+.dev-badge.badge-event {
+  border: 1px solid #fff9;
+  color: #242130;
+  background: linear-gradient(130deg,#fff,#e5e4f3);
+  box-shadow: 0 0 7px #f3ecff45;
+}
+.dev-badge.badge-event::after { display: none; }
+.dev-badge.badge-charisma {
+  border-color: #ffd3ea;
+  color: #6e1943;
+  background: linear-gradient(135deg,#ffd9ec,#f69ac9);
+  box-shadow: 0 0 8px #ff76bb50;
+}
+.event-tier { color: #ffc7e4; font-size: 11px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) {
+  .avatar-legendary::before, .legendary-meteor { animation: none; }
+}
